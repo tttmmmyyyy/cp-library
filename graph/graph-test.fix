@@ -66,7 +66,7 @@ test_to_iter_edges = (
     pure()
 );
 
-// 両向きの辺を1本ずつ足す。自己ループも2本になる
+// 双方向に結ぶと、各向きの辺が1本ずつ足される。自己ループは2本になる
 test_add_edge_bidirectional : IO ();
 test_add_edge_bidirectional = (
     let g = GraphBuilder::create(3).add_edge_bidirectional(0, 1, 5).add_edge_bidirectional(2, 2, 7).build;

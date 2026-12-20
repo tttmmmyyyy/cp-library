@@ -198,7 +198,7 @@ Type: `Std::I64 -> Std::I64 -> c -> CPLib.Graph::GraphBuilder c -> CPLib.Graph::
 
 Type: `Std::I64 -> Std::I64 -> c -> CPLib.Graph::GraphBuilder c -> CPLib.Graph::GraphBuilder c`
 
-グラフに、両向きの辺を1本ずつ追加する
+グラフに、`u`と`v`を双方向に結ぶ辺を追加する
 
 `u`から`v`への辺と、`v`から`u`への辺を、同じデータで1本ずつ足す。`u == v`のときは、`u`から`u`への辺を2本足す。
 
