@@ -2,7 +2,7 @@ module CPLib.Graph.Test;
 
 import CPLib.Graph::{
     @size, bellman_ford, calc_scc_ids, calc_sccs, dijkstra, get_out_degree, reverse, to_iter_edges, Edge, 
-    GraphBuilder, GraphBuilder::{add_edge, build, create}
+    GraphBuilder, GraphBuilder::{add_edge, add_edge_undirected, build, create}
 };
 import CPLib.Trait::Inf::inf;
 import EZS::{cd, run_o, run_wi_oec, Context::default};
@@ -17,6 +17,7 @@ import Std::{
 test : IO ();
 test = (
     test_to_iter_edges;;
+    test_add_edge_undirected;;
     test_reverse_random;;
     test_dijkstra;;
     test_bellman_ford_random;;
@@ -62,6 +63,17 @@ test_to_iter_edges = (
     assert_eq(|_|"test_to_iter_edges 3", edges_of(3), [(2, 3)]);;
     assert_eq(|_|"test_to_iter_edges 4", edges_of(4), []);;
     assert_eq(|_|"test_to_iter_edges degree", range(0, 5).map(|v| g.get_out_degree(v)).to_array, [3, 0, 2, 1, 0]);;
+    pure()
+);
+
+// 無向辺は両向きの辺2本になる。自己ループも2本になる
+test_add_edge_undirected : IO ();
+test_add_edge_undirected = (
+    let g = GraphBuilder::create(3).add_edge_undirected(0, 1, 5).add_edge_undirected(2, 2, 7).build;
+    let edges_of = |v| g.to_iter_edges(v).map(|Edge { to, data }| (to, data)).to_array.sort_pairs;
+    assert_eq(|_|"test_add_edge_undirected 0", edges_of(0), [(1, 5)]);;
+    assert_eq(|_|"test_add_edge_undirected 1", edges_of(1), [(0, 5)]);;
+    assert_eq(|_|"test_add_edge_undirected 2", edges_of(2), [(2, 7), (2, 7)]);;
     pure()
 );
 
