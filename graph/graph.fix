@@ -71,6 +71,22 @@ namespace GraphBuilder {
             .mod__max_vertex(|x| max(x, max(from.u64, to.u64)))
     );
 
+    // グラフに無向辺を追加する
+    //
+    // `u`から`v`への辺と、`v`から`u`への辺を、同じデータで1本ずつ足す。`u == v`のときも`u`から出る辺を2本足す。
+    //
+    // 制約：0 <= u, v < n
+    //
+    // 計算量：ならしO(1)
+    //
+    // # Parameters
+    // - `u` : 一方の端の頂点番号
+    // - `v` : もう一方の端の頂点番号
+    // - `data` : 辺のデータ
+    // - `builder` : 辺を足していく途中のグラフ
+    add_edge_undirected : I64 -> I64 -> c -> GraphBuilder c -> GraphBuilder c;
+    add_edge_undirected = |u, v, data, builder| builder.add_edge(u, v, data).add_edge(v, u, data);
+
     // 辺を足し終えたグラフを作る
     //
     // 制約：m < 2^31

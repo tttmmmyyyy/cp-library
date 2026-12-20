@@ -194,6 +194,25 @@ Type: `Std::I64 -> Std::I64 -> c -> CPLib.Graph::GraphBuilder c -> CPLib.Graph::
 - `data` : 辺のデータ
 - `builder` : 辺を足していく途中のグラフ
 
+#### add_edge_undirected
+
+Type: `Std::I64 -> Std::I64 -> c -> CPLib.Graph::GraphBuilder c -> CPLib.Graph::GraphBuilder c`
+
+グラフに無向辺を追加する
+
+`u`から`v`への辺と、`v`から`u`への辺を、同じデータで1本ずつ足す。`u == v`のときも`u`から出る辺を2本足す。
+
+制約：0 <= u, v < n
+
+計算量：ならしO(1)
+
+##### Parameters
+
+- `u` : 一方の端の頂点番号
+- `v` : もう一方の端の頂点番号
+- `data` : 辺のデータ
+- `builder` : 辺を足していく途中のグラフ
+
 #### build
 
 Type: `CPLib.Graph::GraphBuilder c -> CPLib.Graph::Graph c`
