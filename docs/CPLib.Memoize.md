@@ -1,6 +1,6 @@
 # CPLib.Memoize
 
-Defined in cp-library@0.16.0
+Defined in cp-library@0.17.0
 
 関数のメモ化（memoize）
 

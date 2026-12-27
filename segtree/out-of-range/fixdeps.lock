@@ -20,7 +20,7 @@ rev = "e46c2c8f7e25281fb479a98f705bc88d79f89c1b"
 
 [[dependencies]]
 name = "cp-library"
-version = "0.16.0"
+version = "0.17.0"
 path = "../../"
 
 [[dependencies]]

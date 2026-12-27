@@ -1,6 +1,6 @@
 # CPLib.Bits
 
-Defined in cp-library@0.16.0
+Defined in cp-library@0.17.0
 
 ビット操作に関するユーティリティ
 

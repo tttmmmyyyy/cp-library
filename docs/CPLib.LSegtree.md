@@ -1,6 +1,6 @@
 # CPLib.LSegtree
 
-Defined in cp-library@0.16.0
+Defined in cp-library@0.17.0
 
 遅延伝搬セグメント木（右作用）
 

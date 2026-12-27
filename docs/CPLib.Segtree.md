@@ -1,6 +1,6 @@
 # CPLib.Segtree
 
-Defined in cp-library@0.16.0
+Defined in cp-library@0.17.0
 
 セグメント木の実装
 
